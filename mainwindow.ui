@@ -11,22 +11,61 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>TSV Editor</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <widget class="QTableView" name="tableView">
     <property name="geometry">
      <rect>
-      <x>100</x>
-      <y>110</y>
-      <width>591</width>
-      <height>351</height>
+      <x>10</x>
+      <y>49</y>
+      <width>780</width>
+      <height>541</height>
      </rect>
     </property>
    </widget>
+   <widget class="QWidget" name="horizontalLayoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>-1</y>
+      <width>781</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QPushButton" name="deleteColumnButton">
+       <property name="text">
+        <string>+ Добавить строку</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="addColumnButton">
+       <property name="text">
+        <string>- Удалить строку</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="deleteRowButton">
+       <property name="text">
+        <string>+ Добавить столбец</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="addRowButton">
+       <property name="text">
+        <string>- Удалить столбец</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
   </widget>
-  <widget class="QStatusBar" name="statusbar"/>
-  <widget class="QMenuBar" name="menubar">
+  <widget class="QMenuBar" name="menuBar">
    <property name="geometry">
     <rect>
      <x>0</x>
@@ -35,7 +74,63 @@
      <height>19</height>
     </rect>
    </property>
+   <widget class="QMenu" name="fileMenu">
+    <property name="title">
+     <string>Файл</string>
+    </property>
+    <addaction name="openFileAction"/>
+    <addaction name="saveAsAction"/>
+    <addaction name="separator"/>
+    <addaction name="exitAction"/>
+   </widget>
+   <widget class="QMenu" name="changeMenu">
+    <property name="title">
+     <string>Изменить</string>
+    </property>
+    <addaction name="addRowAction"/>
+    <addaction name="deleteRowAction"/>
+    <addaction name="separator"/>
+    <addaction name="addColumnAction"/>
+    <addaction name="deleteColumnAction"/>
+   </widget>
+   <addaction name="fileMenu"/>
+   <addaction name="changeMenu"/>
   </widget>
+  <action name="openFileAction">
+   <property name="text">
+    <string>Открыть</string>
+   </property>
+  </action>
+  <action name="saveAsAction">
+   <property name="text">
+    <string>Сохранить как</string>
+   </property>
+  </action>
+  <action name="exitAction">
+   <property name="text">
+    <string>Выход</string>
+   </property>
+  </action>
+  <action name="addRowAction">
+   <property name="text">
+    <string>Добавить строку</string>
+   </property>
+  </action>
+  <action name="deleteRowAction">
+   <property name="text">
+    <string>Удалить строку</string>
+   </property>
+  </action>
+  <action name="addColumnAction">
+   <property name="text">
+    <string>Добавить столбец</string>
+   </property>
+  </action>
+  <action name="deleteColumnAction">
+   <property name="text">
+    <string>Удалить столбец</string>
+   </property>
+  </action>
  </widget>
  <resources/>
  <connections/>

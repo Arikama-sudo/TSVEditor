@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include "TSVTableModel.h"
+#include "columndialog.h"
 
 #include <QMainWindow>
 #include <QCloseEvent>
@@ -44,5 +45,8 @@ private slots:
 
     void on_addRowButton_clicked();
     void on_deleteRowButton_clicked();
+    void on_addColumnButton_clicked();
+
+    void onHeaderDoubleClicked(int section);
 };
 #endif // MAINWINDOW_H

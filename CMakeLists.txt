@@ -40,6 +40,7 @@ else()
     else()
         add_executable(TSVEditor
             ${PROJECT_SOURCES}
+            columndialog.h columndialog.cpp columndialog.ui
         )
     endif()
 endif()

@@ -1,7 +1,6 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 
-#include <QDebug>
 #include <QFileDialog>
 
 MainWindow::MainWindow(QWidget *parent)
@@ -20,6 +19,8 @@ MainWindow::MainWindow(QWidget *parent)
     connect(model, &QAbstractItemModel::columnsRemoved, this, &MainWindow::updateAddRowButtonState);
 
     connect(ui->tableView->selectionModel(), &QItemSelectionModel::selectionChanged, this, &MainWindow::updateDeleteRowButtonState);
+
+    connect(ui->tableView->horizontalHeader(), &QHeaderView::sectionDoubleClicked, this, &MainWindow::onHeaderDoubleClicked);
 
     updateDeleteRowButtonState();
     updateAddRowButtonState();
@@ -108,3 +109,22 @@ void MainWindow::on_deleteRowButton_clicked()
     model->removeRow(currentIndex.row());
 }
 
+
+void MainWindow::on_addColumnButton_clicked()
+{
+    ColumnDialog dialog("", this);
+
+    if (dialog.exec() == QDialog::Accepted) {
+        model->addColumn(dialog.getColumnName());
+    }
+}
+
+void MainWindow::onHeaderDoubleClicked(int section)
+{
+    QString currentHeader = model->headerData(section, Qt::Horizontal).toString();
+    ColumnDialog dialog(currentHeader, this);
+
+    if (dialog.exec() == QDialog::Accepted) {
+        model->setHeaderData(section, Qt::Horizontal, dialog.getColumnName());
+    }
+}

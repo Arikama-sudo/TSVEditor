@@ -42,10 +42,12 @@ private slots:
 
     void updateAddRowButtonState();
     void updateDeleteRowButtonState();
+    void updateDeleteColumnButtonState();
 
     void on_addRowButton_clicked();
     void on_deleteRowButton_clicked();
     void on_addColumnButton_clicked();
+    void on_deleteColumnButton_clicked();
 
     void onHeaderDoubleClicked(int section);
 };

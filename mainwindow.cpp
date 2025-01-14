@@ -2,6 +2,7 @@
 #include "./ui_mainwindow.h"
 
 #include <QFileDialog>
+#include <QScrollBar>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -17,13 +18,21 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(model, &QAbstractItemModel::columnsInserted, this, &MainWindow::updateAddRowButtonState);
     connect(model, &QAbstractItemModel::columnsRemoved, this, &MainWindow::updateAddRowButtonState);
-
-    connect(ui->tableView->selectionModel(), &QItemSelectionModel::selectionChanged, this, &MainWindow::updateDeleteRowButtonState);
+    connect(ui->tableView->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this]() {
+        updateDeleteRowButtonState();
+        updateDeleteColumnButtonState();
+    });
 
     connect(ui->tableView->horizontalHeader(), &QHeaderView::sectionDoubleClicked, this, &MainWindow::onHeaderDoubleClicked);
 
-    updateDeleteRowButtonState();
+    connect(ui->addRowAction, &QAction::triggered, this, &MainWindow::on_addRowButton_clicked);
+    connect(ui->deleteRowAction, &QAction::triggered, this, &MainWindow::on_deleteRowButton_clicked);
+    connect(ui->addColumnAction, &QAction::triggered, this, &MainWindow::on_addColumnButton_clicked);
+    connect(ui->deleteColumnAction, &QAction::triggered, this, &MainWindow::on_deleteColumnButton_clicked);
+
     updateAddRowButtonState();
+    updateDeleteRowButtonState();
+    updateDeleteColumnButtonState();
 }
 
 MainWindow::~MainWindow()
@@ -85,12 +94,19 @@ void MainWindow::exitApplication() {
 void MainWindow::updateAddRowButtonState()
 {
     ui->addRowButton->setEnabled(model->columnCount() > 0);
+    ui->addRowAction->setEnabled(ui->addRowButton->isEnabled());
 }
 
 void MainWindow::updateDeleteRowButtonState()
 {
-    bool hasSelection = ui->tableView->selectionModel()->hasSelection();
-    ui->deleteRowButton->setEnabled(hasSelection);
+    ui->deleteRowButton->setEnabled(ui->tableView->selectionModel()->hasSelection());
+    ui->deleteRowAction->setEnabled(ui->deleteRowButton->isEnabled());
+}
+
+void MainWindow::updateDeleteColumnButtonState()
+{
+    ui->deleteColumnButton->setEnabled(ui->tableView->selectionModel()->hasSelection());
+    ui->deleteColumnAction->setEnabled(ui->deleteColumnButton->isEnabled());
 }
 
 void MainWindow::on_addRowButton_clicked()
@@ -98,7 +114,6 @@ void MainWindow::on_addRowButton_clicked()
     model->addRow();
     ui->tableView->scrollToBottom();
 }
-
 
 void MainWindow::on_deleteRowButton_clicked()
 {
@@ -109,14 +124,28 @@ void MainWindow::on_deleteRowButton_clicked()
     model->removeRow(currentIndex.row());
 }
 
-
 void MainWindow::on_addColumnButton_clicked()
 {
     ColumnDialog dialog("", this);
 
     if (dialog.exec() == QDialog::Accepted) {
         model->addColumn(dialog.getColumnName());
+
+        // прокрутка столбцов таблицы вправо до видимости добавленного столбца
+        QScrollBar *hScrollBar = ui->tableView->horizontalScrollBar();
+        hScrollBar->setValue(hScrollBar->maximum());
     }
+}
+
+void MainWindow::on_deleteColumnButton_clicked()
+{
+    QModelIndex currentIndex = ui->tableView->currentIndex();
+
+    if (!currentIndex.isValid()) {
+        return;
+    }
+
+    model->removeColumn(currentIndex.column());
 }
 
 void MainWindow::onHeaderDoubleClicked(int section)

@@ -11,6 +11,15 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     ui->tableView->setModel(model);
+    ui->tableView->setSortingEnabled(false);
+    ui->tableView->horizontalHeader()->setSortIndicatorShown(false);
+
+    connect(ui->tableView->horizontalHeader(), &QHeaderView::sectionClicked, [this]() {
+        if (!ui->tableView->isSortingEnabled()) {
+            ui->tableView->setSortingEnabled(true);
+            ui->tableView->horizontalHeader()->setSortIndicatorShown(true);
+        }
+    });
 
     connect(ui->openAction, &QAction::triggered, this, &MainWindow::openFile);
     connect(ui->saveAction, &QAction::triggered, this, &MainWindow::saveFile);
@@ -54,7 +63,6 @@ void MainWindow::closeEvent(QCloseEvent *event)
 
 QMessageBox::StandardButton MainWindow::confirmExit(){
     QMessageBox::StandardButton reply;
-    if (currentFilePath.isEmpty()) return QMessageBox::Yes; // если файл не был открыт
     reply = QMessageBox::question(this, tr("Выход"),
                                   tr("Вы уверены, что хотите выйти? Все несохранненные изменения будут потеряны "),
                                   QMessageBox::Yes | QMessageBox::No);

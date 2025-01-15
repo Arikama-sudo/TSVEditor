@@ -61,6 +61,23 @@ Qt::ItemFlags TSVTableModel::flags(const QModelIndex &index) const {
     return Qt::ItemIsSelectable | Qt::ItemIsEditable | Qt::ItemIsEnabled;
 }
 
+void TSVTableModel::sort(int column, Qt::SortOrder order)
+{
+    if (column < 0 || column >= columnCount()) {
+        return;
+    }
+
+    std::sort(m_data.begin(), m_data.end(),
+              [column, order](const QVector<QString> &a, const QVector<QString> &b) {
+                  if (order == Qt::AscendingOrder)
+                      return a[column] < b[column];
+                  else
+                      return a[column] > b[column];
+              });
+
+    emit dataChanged(index(0, 0), index(rowCount() - 1, columnCount() - 1));
+}
+
 void TSVTableModel::addRow() {
     beginInsertRows(QModelIndex(), rowCount(), rowCount());
     QVector<QString> newRow(columnCount(), "");
